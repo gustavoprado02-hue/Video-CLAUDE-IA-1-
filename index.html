@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E se o Sol desaparecesse? Animação 2D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9ecf8;--ink:#14183a;--accent:#d81f5a;--accent-ink:#fff;--line:#c5cae6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1230;--ink:#f1f3ff;--accent:#ff5c8a;--accent-ink:#14183a;--line:#363c70}}
+:root[data-theme="dark"]{--bg:#0e1230;--ink:#f1f3ff;--accent:#ff5c8a;--accent-ink:#14183a;--line:#363c70}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
+#stage{container-type:inline-size;position:relative;width:min(92vw,calc((100vh - 170px) * 9 / 16));min-width:260px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#070a1f}
+svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;fill:#fff;text-anchor:middle}
+#cap{position:absolute;left:5cqw;right:5cqw;bottom:6cqw;text-align:center;color:#fff;font-weight:800;font-size:5.4cqw;line-height:1.25;text-shadow:0 2px 8px #000,0 0 3px #000}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+button{font:inherit;font-weight:600;padding:12px 22px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{display:flex;gap:8px;align-items:center;font-size:.95rem}
+input{accent-color:var(--accent);width:18px;height:18px}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg viewBox="0 0 360 640" role="img" aria-label="Animação 2D: e se o Sol desaparecesse de repente?">
+<defs>
+<linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fe0"/><stop offset="1" stop-color="#ffb27a"/></linearGradient>
+</defs>
+<rect width="360" height="640" fill="#070a1f"/>
+<g id="stars"></g>
+
+<g id="s1">
+<rect width="360" height="640" fill="url(#skyg)"/>
+<circle id="glow" cx="180" cy="300" r="95" fill="#ffe27a" opacity=".35"/>
+<circle id="sun" cx="180" cy="300" r="58" fill="#ffd23f"/>
+<path d="M0 640V520H30V490H60V530H90V470H120V510H160V480H190V540H230V500H260V460H300V520H330V490H360V640Z" fill="#1a1f3f"/>
+</g>
+<g id="h1"><text x="180" y="120" font-size="46">8 MINUTOS</text></g>
+
+<g id="s2">
+<circle cx="60" cy="320" r="30" fill="none" stroke="#ffd23f" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="60" y="380" font-size="14" style="font-weight:600">Sol apagado</text>
+<circle cx="300" cy="320" r="30" fill="#2a7de1"/><circle cx="292" cy="312" r="9" fill="#5fbf6a"/>
+<text x="300" y="380" font-size="14" style="font-weight:600">Terra</text>
+<circle id="pulse" cx="90" cy="320" r="7" fill="#fff6c2"/>
+<text x="180" y="150" font-size="52" id="cd">08:20</text>
+<text x="180" y="190" font-size="16" style="font-weight:600">você ainda não sabe de nada</text>
+</g>
+
+<g id="s3">
+<ellipse cx="60" cy="320" rx="240" ry="170" fill="none" stroke="#5d6cc4" stroke-width="1.5" stroke-dasharray="4 6"/>
+<g id="e3"><circle r="30" fill="#2a7de1"/><circle cx="-8" cy="-8" r="9" fill="#5fbf6a"/></g>
+<text x="180" y="130" font-size="34">A Terra sai da órbita</text>
+<text x="180" y="165" font-size="16" style="font-weight:600">a gravidade também demora 8 minutos</text>
+</g>
+
+<g id="s4">
+<circle cx="200" cy="330" r="110" fill="#2a7de1"/>
+<circle cx="170" cy="300" r="30" fill="#5fbf6a"/><circle cx="240" cy="370" r="24" fill="#5fbf6a"/>
+<circle id="ice" cx="200" cy="330" r="110" fill="#e4f6ff"/>
+<g id="snow"></g>
+<rect x="36" y="200" width="18" height="260" rx="9" fill="#1b2150"/>
+<rect id="mer" x="40" y="200" width="10" height="256" rx="5" fill="#ff5c5c"/>
+<text x="45" y="190" font-size="16">°C</text>
+<text x="180" y="110" font-size="34">Esfriou, hein</text>
+</g>
+
+<g id="s5">
+<circle cx="180" cy="330" r="130" fill="#1c2d5a"/>
+<circle cx="180" cy="330" r="100" fill="#7a3d2a"/>
+<circle id="core" cx="180" cy="340" r="45" fill="#ff7a1a"/>
+<rect x="148" y="214" width="64" height="34" rx="4" fill="#2b3566"/>
+<rect x="156" y="224" width="10" height="10" fill="#ffd166"/><rect x="172" y="224" width="10" height="10" fill="#ffd166"/><rect x="188" y="224" width="10" height="10" fill="#ffd166"/>
+<line x1="180" y1="248" x2="180" y2="300" stroke="#ffd166" stroke-width="3" stroke-dasharray="3 5"/>
+<text x="180" y="110" font-size="30">Vagas no abrigo:</text>
+<text x="180" y="145" font-size="30">quase nenhuma</text>
+</g>
+
+<g id="s6">
+<rect width="360" height="640" fill="url(#skyg)"/>
+<circle cx="180" cy="300" r="58" fill="#070a1f"/>
+<text x="180" y="170" font-size="34">Já era, parceiro.</text>
+<text x="180" y="470" font-size="26">Parte 2:</text>
+<text x="180" y="505" font-size="26">e se a Lua sumisse?</text>
+</g>
+</svg>
+<div id="cap" aria-live="polite"></div>
+</div>
+<div class="bar">
+<button id="btn">Assistir</button>
+<label><input type="checkbox" id="voz"> Narração com a voz do aparelho</label>
+</div>
+
+<script>
+var T=45;
+var C=[
+[0,2,"O Sol some e você nem fica sabendo. Por oito minutos."],
+[2,10,"Porque a luz demora isso pra chegar aqui. O céu continua azul e você continua escrolando o celular igual zumbi, sem saber de porra nenhuma."],
+[10,20,"Aí a gravidade também some e a Terra sai voando em linha reta, igual bola chutada pelo seu tio no churrasco. Tchau, órbita."],
+[20,32,"As plantas pifam, a temperatura despenca em poucos dias e os oceanos viram picolé por cima. Aquele casaco que você nunca usa agora é seu melhor amigo."],
+[32,40,"A humanidade ainda aguenta um tempo em abrigos perto do calor do planeta. Adivinha quem não vai ter vaga? Quem deixou pro último minuto, igual trabalho da faculdade."],
+[40,45,"Resumindo: tá tudo ferrado e o céu ainda azul. Segue o canal antes que seja tarde, caralho."]
+];
+var $=function(i){return document.getElementById(i)};
+var NS="http://www.w3.org/2000/svg";
+function mk(p,x,y,r,f,o){var c=document.createElementNS(NS,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",r);c.setAttribute("fill",f);c.setAttribute("opacity",o);$(p).appendChild(c);return c}
+var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+for(var i=0;i<70;i++)mk("stars",rnd()*360,rnd()*640,rnd()*1.4+.4,"#fff",.4+rnd()*.6);
+var flakes=[];for(var j=0;j<45;j++){flakes.push({c:mk("snow",0,0,1.5+rnd()*2.2,"#fff",.9),x:rnd()*360,y:rnd()*640,v:30+rnd()*50})}
+function seg(t,a,b,f){f=f||.5;return Math.max(0,Math.min((t-a)/f,(b-t)/f,1))}
+function set(id,o){$(id).setAttribute("opacity",o)}
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function draw(t){
+  set("s1",seg(t,-1,2.8));
+  var so=1;if(t>.7&&t<1.4)so=.55+.45*Math.abs(Math.sin(t*28));if(t>=1.4)so=clamp(1-(t-1.4)/.5);
+  set("sun",so);set("glow",so*.35);
+  set("h1",seg(t,-1,2.6,.3));
+  set("s2",seg(t,2.2,10.4));
+  var k=clamp((t-2.6)/7.4);$("pulse").setAttribute("cx",90+180*k);
+  var s=Math.round(500*(1-k));$("cd").textContent="0"+Math.floor(s/60)+":"+("0"+s%60).slice(-2);
+  set("s3",seg(t,10,20.2));
+  var p=clamp((t-10.2)/9.6);$("e3").setAttribute("transform","translate("+(300+p*190)+","+(320-p*150)+")");
+  set("s4",seg(t,19.8,32.4));
+  var q=clamp((t-20.5)/10);set("ice",q);$("mer").setAttribute("y",200+256*q);$("mer").setAttribute("height",256*(1-q)+4);
+  flakes.forEach(function(f){var y=(f.y+t*f.v)%660;f.c.setAttribute("cx",f.x+Math.sin(t+f.v)*8);f.c.setAttribute("cy",y)});
+  set("snow",q);
+  set("s5",seg(t,32,40.4));
+  $("core").setAttribute("r",45+4*Math.sin(t*4));
+  set("s6",seg(t,40,46,.6));
+}
+var last=-1;
+function cap(t){
+  var n=-1;for(var i=0;i<C.length;i++)if(t>=C[i][0]&&t<C[i][1])n=i;
+  if(n===last)return;last=n;
+  $("cap").textContent=n>=0?C[n][2]:"";
+  if(n>=0&&$("voz").checked)fala(C[n][2]);
+}
+function fala(txt){try{var u=new SpeechSynthesisUtterance(txt);u.lang="pt-BR";u.rate=1.08;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+var t0=0,run=false;
+function loop(now){
+  if(!run)return;
+  var t=(now-t0)/1000;
+  if(t>=T){t=T;run=false;$("btn").textContent="Assistir de novo"}
+  draw(t);cap(t);
+  if(run)requestAnimationFrame(loop);
+}
+$("btn").onclick=function(){
+  try{speechSynthesis.cancel()}catch(e){}
+  last=-1;t0=performance.now();run=true;$("btn").textContent="Reiniciar";requestAnimationFrame(loop);
+};
+draw(0);cap(0);
+</script>
+</body>
+</html>
